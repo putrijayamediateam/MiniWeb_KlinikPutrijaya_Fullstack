@@ -2,6 +2,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initPanelScroller();
+  initHomePromotion();
   initServiceCategories();
   initStepTabs();
 });
@@ -377,6 +378,80 @@ function homeServiceRow(name, description, href) {
 
   row.append(text, arrow);
   return row;
+}
+
+// Uploaded images are stored as paths on the backend (same rule as js/promotions.js).
+function homeImageUrl(imageUrl) {
+  const clean = String(imageUrl || '').trim().replace(/\\/g, '/');
+  if (!clean || /^https?:\/\//i.test(clean)) return clean;
+  return `${new URL(homeApiBase()).origin}/${clean.replace(/^\/+/, '')}`;
+}
+
+// Only web links and links within the site; never javascript: or data: URLs.
+function homeSafeLink(link, fallback) {
+  const value = String(link || '').trim();
+  return /^(https?:\/\/|\/|#|[\w-]+\.html)/i.test(value) ? value : fallback;
+}
+
+// The homepage promo is the first active promotion (lowest order) from
+// admin → Promotions. With none active, the banner and section stay hidden.
+async function initHomePromotion() {
+  const section = document.querySelector('[data-home-promo]');
+  const announce = document.querySelector('[data-home-promo-announce]');
+  if (!section) return;
+
+  try {
+    const response = await fetch(`${homeApiBase()}/promotions`);
+    if (!response.ok) throw new Error(`Promotions request failed (${response.status}).`);
+
+    const promotions = await response.json();
+    const promo = Array.isArray(promotions) ? promotions.find((item) => item && item.title) : null;
+    if (!promo) return;
+
+    const part = (name) => section.querySelector(`[data-home-promo-${name}]`);
+    const fill = (node, text) => {
+      node.textContent = text || '';
+      node.hidden = !text;
+    };
+
+    const link = homeSafeLink(promo.cta_link, 'promotions.html');
+
+    fill(part('badge'), promo.badge);
+    part('title').textContent = promo.title;
+    fill(part('description'), promo.description);
+
+    const details = String(promo.details || '').split('\n').map((line) => line.trim()).filter(Boolean);
+    part('details').replaceChildren(...details.map((line) => {
+      const item = document.createElement('li');
+      item.textContent = line;
+      return item;
+    }));
+    part('details').hidden = !details.length;
+
+    const cta = part('cta');
+    cta.href = link;
+    cta.textContent = promo.cta_label || 'Lihat promosi';
+
+    const image = homeImageUrl(promo.image_url);
+    const visual = part('visual');
+    if (image) {
+      part('image').src = image;
+      part('image').alt = `Poster promosi: ${promo.title}`;
+      visual.href = link;
+      visual.hidden = false;
+    }
+
+    section.hidden = false;
+
+    if (announce) {
+      announce.querySelector('[data-home-promo-announce-text]').textContent =
+        promo.badge ? `${promo.badge} — ${promo.title}` : promo.title;
+      announce.hidden = false;
+    }
+  } catch (error) {
+    // Without promotion data the homepage simply has no promo section.
+    console.warn('Could not load the homepage promotion:', error);
+  }
 }
 
 // Service categories are database-driven: never hardcode them here.

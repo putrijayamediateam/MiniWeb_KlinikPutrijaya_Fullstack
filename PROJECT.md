@@ -99,7 +99,7 @@ Known public pages include:
 - `/services`
 - `/service-detail`
 - `/promotions`
-- `/promo` (standalone campaign landing page; QR code target; linked from the homepage announcement bar and packages section)
+- `/promo` (retired campaign page; `frontend/_redirects` sends it to `/promotions` so printed QR codes still work)
 - `/activities`
 - `/little-shield`
 - `/feedback`

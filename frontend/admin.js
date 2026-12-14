@@ -9074,6 +9074,11 @@ function renderPromotions() {
     return;
   }
 
+  // Same rule as the homepage: first active promotion by order, then id.
+  const homepagePromotionId = [...promotionsCache]
+    .filter((promotion) => Number(promotion.is_active))
+    .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0) || a.id - b.id)[0]?.id;
+
   tbody.innerHTML =
     result.items
       .map(
@@ -9097,6 +9102,11 @@ function renderPromotions() {
               ${escapeHtml(
                 promotion.title
               )}
+              ${
+                promotion.id === homepagePromotionId
+                  ? '<span class="promo-home-tag">On homepage</span>'
+                  : ''
+              }
             </td>
 
             <td class="wrap-text">
@@ -9274,7 +9284,7 @@ function openPromotionModal(promotion = null) {
     <label><span>Details — one item per line</span><textarea id="m-promo-details" rows="6">${escapeHtml(promotion?.details || '')}</textarea></label>
     <div class="admin-form-grid two-column">
       <label><span>CTA label</span><input id="m-promo-cta-label" type="text" value="${escapeAttribute(promotion?.cta_label || '')}"></label>
-      <label><span>CTA link</span><input id="m-promo-cta-link" type="url" value="${escapeAttribute(promotion?.cta_link || '')}"></label>
+      <label><span>CTA link</span><input id="m-promo-cta-link" type="text" inputmode="url" placeholder="/appointment or https://wa.me/60…" value="${escapeAttribute(promotion?.cta_link || '')}"></label>
     </div>
     <div class="admin-upload-field">
   <label for="m-promo-image">

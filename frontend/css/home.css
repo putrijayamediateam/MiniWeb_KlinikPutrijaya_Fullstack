@@ -94,6 +94,12 @@
 }
 
 /* ANNOUNCEMENT */
+.home-announce[hidden],
+.home-packages[hidden],
+.home-packages [hidden] {
+  display: none;
+}
+
 .home-announce {
   display: block;
   padding: 11px 20px;
@@ -585,72 +591,6 @@
   transform: rotate(-45deg);
 }
 
-.home-plans {
-  margin: 4px 0 0;
-  padding: 0;
-  border: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.home-plan {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 22px;
-  border: 1px solid var(--home-line);
-  border-radius: 16px;
-  background: #fff;
-  cursor: pointer;
-}
-
-.home-plan:has(input:checked) {
-  border-color: var(--home-ink);
-  box-shadow: inset 0 0 0 0.5px var(--home-ink);
-}
-
-.home-plan input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  flex: 0 0 auto;
-  accent-color: var(--home-ink);
-}
-
-.home-plan-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.home-plan-name {
-  font-size: 1rem;
-}
-
-.home-plan-tag {
-  margin-left: 6px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #f6e3ec;
-  color: #8a1048;
-  font-size: 0.75rem;
-}
-
-.home-plan-desc {
-  color: var(--home-soft);
-  font-size: 0.875rem;
-}
-
-.home-plan-price {
-  font-family: "Inter Tight", "Inter", sans-serif;
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
 /* BRANCHES */
 .home-branches {
   padding: 0 var(--home-gutter) 136px;
@@ -820,11 +760,6 @@
 
   .home-service-row {
     padding: 22px 0;
-  }
-
-  .home-plan {
-    padding: 16px;
-    gap: 12px;
   }
 
   .home-closing-actions .home-btn {
