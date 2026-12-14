@@ -1020,6 +1020,15 @@ reactivateAdmin(id) {
           );
         },
 
+        // Homepage slider on/off (separate from is_active).
+        setPromotionHomepage(id, showOnHomepage) {
+          return apiRequest(`/promotions/${id}/homepage`, {
+            method: 'PATCH',
+            headers,
+            body: jsonBody({ show_on_homepage: Boolean(showOnHomepage) }),
+          });
+        },
+
                 deletePromotion(id) {
           return apiRequest(
             `/promotions/${id}`,

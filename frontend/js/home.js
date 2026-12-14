@@ -433,8 +433,8 @@ function homePromoSlide(template, promo, index, total) {
   return slide;
 }
 
-// Every active promotion from admin → Promotions (in order) rotates on the
-// homepage every 3 seconds. With none active, the banner and section stay hidden.
+// Active promotions switched "Homepage On" in admin → Promotions (in order)
+// rotate on the homepage every 3 seconds. With none active, the banner and section stay hidden.
 async function initHomePromotion() {
   const section = document.querySelector('[data-home-promo]');
   const announce = document.querySelector('[data-home-promo-announce]');
@@ -446,7 +446,11 @@ async function initHomePromotion() {
     if (!response.ok) throw new Error(`Promotions request failed (${response.status}).`);
 
     const data = await response.json();
-    const promotions = Array.isArray(data) ? data.filter((item) => item && item.title) : [];
+    // show_on_homepage is missing until migration 09 runs: treat as on.
+    const promotions = Array.isArray(data)
+      ? data.filter((item) => item && item.title &&
+        (item.show_on_homepage === undefined || Number(item.show_on_homepage) === 1))
+      : [];
     if (!promotions.length) return;
 
     const slides = promotions.map((promo, index) => homePromoSlide(template, promo, index, promotions.length));

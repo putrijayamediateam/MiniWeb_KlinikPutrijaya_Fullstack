@@ -240,6 +240,13 @@ the day as people say it ("hari ni", "esok", "hari Jumaat ni") and no booking
 reference. Branch names that already start with "Klinik Putrijaya" are not
 doubled. Wording lives in `frontend/js/booking-whatsapp-message.js`.
 
+Promotions have two switches: `is_active` (shown on `/promotions`) and
+`show_on_homepage` (also in the homepage slider; needs `is_active`). The
+second column comes from `database/09_promotion_homepage_flag.sql`
+(default 1). The backend checks for the column, so the site keeps working,
+with every active promotion on the homepage, until that migration runs;
+the admin switch then answers with a message asking for the update.
+
 ## Git / secret hygiene
 
 The repository `.gitignore` currently excludes:

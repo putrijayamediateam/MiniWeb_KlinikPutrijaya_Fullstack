@@ -15,8 +15,8 @@ integration. These pages are linked directly from the shared site footer.
 - Branch pages for Cheras, Sungai Besi and Puchong, plus doctors, services
   (database-driven categories), promotions, community activities, contact and
   feedback.
-- Homepage promotion slider: every active promotion in admin → Promotions,
-  in order number, changing every 3 seconds (dots and a pause button; it
+- Homepage promotion slider: active promotions switched "Homepage On" in
+  admin → Promotions, in order number, changing every 3 seconds (dots and a pause button; it
   also pauses on hover or focus). The announcement bar shows the first one.
   The old `/promo` campaign page redirects to `/promotions`.
 - Appointment requests with a **30-minute time-slot dropdown** that follows each
@@ -48,11 +48,12 @@ integration. These pages are linked directly from the shared site footer.
 - **Promotions:** add or edit a promotion with badge, title, description,
   details (one checklist item per line), poster image, CTA label and link
   (a site path such as `/appointment` or an `https://` link), order number and
-  active flag. Every active promotion appears on the homepage slider and on
-  `/promotions`, in order number; set Active to No to hide one. The lowest
-  order number is shown first and in the homepage announcement bar.
+  active flag. **Active** puts a promotion on `/promotions`; the **Homepage**
+  On/Off switch in the list also puts it in the homepage slider (it needs
+  Active = Yes, and new promotions start On). Both lists follow the order
+  number; the lowest is shown first and in the homepage announcement bar.
   Promotions do not expire on their own: when an offer ends, set it to
-  Active = No, or the homepage keeps showing it.
+  Active = No, or it keeps showing.
 - Doctors, services and taxonomy, community activities, patient
   feedback, website performance reporting, CSV/Excel export and user
   management with superadmin approval of new accounts.
@@ -97,8 +98,9 @@ backend/             Express API, middleware, services, SQL base, package files
 backend/migrations/  Services V2 and community activity SQL migrations
 backend/services/    Shared backend logic (for example bookingSlots.js:
                      slot length, branch hours, booking window)
-database/            Incremental operational SQL migrations (01-08; 08 adds
-                     per-account branch access)
+database/            Incremental operational SQL migrations (01-09; 08 adds
+                     per-account branch access, 09 the promotion homepage
+                     switch)
 frontend/            Static pages, scripts, styles, and media
 scripts/             Dependency-free project checks
 docs/                Architecture, development, and audit documentation
