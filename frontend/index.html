@@ -33,9 +33,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter+Tight:wght@400;500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/global.css?v=20261117-1">
-  <link rel="stylesheet" href="css/home.css?v=20261214-1">
+  <link rel="stylesheet" href="css/home.css?v=20261214-3">
   <script src="js/main.js?v=20261116-1" defer></script>
-  <script src="js/home.js?v=20261214-1" defer></script>
+  <script src="js/home.js?v=20261214-2" defer></script>
 
   <script type="application/ld+json">
 {
@@ -212,20 +212,30 @@
       </div>
     </section>
 
-    <!-- FEATURED PROMOTION: the first active promotion from admin → Promotions -->
-    <section class="home-packages" id="packages" aria-labelledby="homePackagesTitle" data-home-promo hidden>
-      <div class="home-wrap home-packages-grid">
-        <a class="home-packages-visual" href="promotions.html" data-home-promo-visual hidden>
-          <img src="" loading="lazy" decoding="async" alt="" data-home-promo-image>
-        </a>
-        <div class="home-packages-body">
-          <p class="home-kicker" data-home-promo-badge hidden></p>
-          <h2 id="homePackagesTitle" data-home-promo-title></h2>
-          <p class="home-packages-lead" data-home-promo-description hidden></p>
-          <ul class="home-checklist" data-home-promo-details hidden></ul>
-          <a class="home-btn home-btn-dark home-btn-block" href="promotions.html" data-home-promo-cta>Lihat promosi</a>
+    <!-- PROMOTIONS: every active promotion from admin → Promotions, in order, rotating every 3 s -->
+    <section class="home-packages" id="packages" aria-label="Promosi" aria-roledescription="carousel" data-home-promo hidden>
+      <div class="home-wrap">
+        <div class="home-promo-slides" data-home-promo-slides></div>
+        <div class="home-promo-controls" data-home-promo-controls hidden>
+          <div class="home-promo-dots" data-home-promo-dots></div>
+          <button type="button" class="home-promo-pause" data-home-promo-pause aria-pressed="false">Jeda</button>
         </div>
       </div>
+
+      <template data-home-promo-template>
+        <div class="home-packages-grid home-promo-slide" role="group" aria-roledescription="slide">
+          <a class="home-packages-visual" href="promotions.html" data-home-promo-visual hidden>
+            <img src="" decoding="async" alt="" data-home-promo-image>
+          </a>
+          <div class="home-packages-body">
+            <p class="home-kicker" data-home-promo-badge hidden></p>
+            <h2 data-home-promo-title></h2>
+            <p class="home-packages-lead" data-home-promo-description hidden></p>
+            <ul class="home-checklist" data-home-promo-details hidden></ul>
+            <a class="home-btn home-btn-dark home-btn-block" href="promotions.html" data-home-promo-cta>Lihat promosi</a>
+          </div>
+        </div>
+      </template>
     </section>
 
     <!-- BRANCHES -->

@@ -9074,11 +9074,6 @@ function renderPromotions() {
     return;
   }
 
-  // Same rule as the homepage: first active promotion by order, then id.
-  const homepagePromotionId = [...promotionsCache]
-    .filter((promotion) => Number(promotion.is_active))
-    .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0) || a.id - b.id)[0]?.id;
-
   tbody.innerHTML =
     result.items
       .map(
@@ -9102,11 +9097,6 @@ function renderPromotions() {
               ${escapeHtml(
                 promotion.title
               )}
-              ${
-                promotion.id === homepagePromotionId
-                  ? '<span class="promo-home-tag">On homepage</span>'
-                  : ''
-              }
             </td>
 
             <td class="wrap-text">

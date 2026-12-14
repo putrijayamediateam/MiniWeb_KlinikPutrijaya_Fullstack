@@ -48,10 +48,12 @@ The frontend is a static multi-page application, not a bundled SPA. Most public 
 The homepage (`frontend/index.html`, `frontend/css/home.css`, `frontend/js/home.js`)
 keeps the shared header and footer from `main.js`. Its service list and hero care
 chips are filled from `/api/service-categories` by `home.js`, never hardcoded. The
-announcement bar and the featured promotion section are filled by `home.js` from
-the first active promotion in `/api/promotions` (lowest `sort_order`, then id),
-which staff manage in admin → Promotions; both stay hidden when no promotion is
-active. Details are one line per checklist item; CTA links may be site paths
+promotion slider is filled by `home.js` from every active promotion in
+`/api/promotions` (by `sort_order`, then id), which staff manage in admin →
+Promotions. Slides change every 3 seconds; rotation pauses on hover/focus, when
+the tab is hidden, with the pause button, and does not start for
+reduced-motion visitors. The announcement bar shows the first promotion. Both
+stay hidden when no promotion is active. Details are one line per checklist item; CTA links may be site paths
 (`/appointment`) or `https://` links, anything else falls back to `/promotions`.
 
 The old `/promo` Beyond Physical Health campaign page was retired. Printed QR

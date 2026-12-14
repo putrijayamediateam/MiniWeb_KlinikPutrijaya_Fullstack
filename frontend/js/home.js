@@ -393,65 +393,139 @@ function homeSafeLink(link, fallback) {
   return /^(https?:\/\/|\/|#|[\w-]+\.html)/i.test(value) ? value : fallback;
 }
 
-// The homepage promo is the first active promotion (lowest order) from
-// admin → Promotions. With none active, the banner and section stay hidden.
+const HOME_PROMO_INTERVAL_MS = 3000;
+
+// Fills one slide from the promotion template.
+function homePromoSlide(template, promo, index, total) {
+  const slide = template.content.firstElementChild.cloneNode(true);
+  const part = (name) => slide.querySelector(`[data-home-promo-${name}]`);
+  const fill = (node, text) => {
+    node.textContent = text || '';
+    node.hidden = !text;
+  };
+  const link = homeSafeLink(promo.cta_link, 'promotions.html');
+
+  slide.setAttribute('aria-label', `${index + 1} daripada ${total}`);
+  fill(part('badge'), promo.badge);
+  part('title').textContent = promo.title;
+  fill(part('description'), promo.description);
+
+  const details = String(promo.details || '').split('\n').map((line) => line.trim()).filter(Boolean);
+  part('details').replaceChildren(...details.map((line) => {
+    const item = document.createElement('li');
+    item.textContent = line;
+    return item;
+  }));
+  part('details').hidden = !details.length;
+
+  const cta = part('cta');
+  cta.href = link;
+  cta.textContent = promo.cta_label || 'Lihat promosi';
+
+  const image = homeImageUrl(promo.image_url);
+  if (image) {
+    part('image').src = image;
+    part('image').alt = `Poster promosi: ${promo.title}`;
+    part('visual').href = link;
+    part('visual').hidden = false;
+  }
+
+  return slide;
+}
+
+// Every active promotion from admin → Promotions (in order) rotates on the
+// homepage every 3 seconds. With none active, the banner and section stay hidden.
 async function initHomePromotion() {
   const section = document.querySelector('[data-home-promo]');
   const announce = document.querySelector('[data-home-promo-announce]');
-  if (!section) return;
+  const template = section?.querySelector('[data-home-promo-template]');
+  if (!section || !template) return;
 
   try {
     const response = await fetch(`${homeApiBase()}/promotions`);
     if (!response.ok) throw new Error(`Promotions request failed (${response.status}).`);
 
-    const promotions = await response.json();
-    const promo = Array.isArray(promotions) ? promotions.find((item) => item && item.title) : null;
-    if (!promo) return;
+    const data = await response.json();
+    const promotions = Array.isArray(data) ? data.filter((item) => item && item.title) : [];
+    if (!promotions.length) return;
 
-    const part = (name) => section.querySelector(`[data-home-promo-${name}]`);
-    const fill = (node, text) => {
-      node.textContent = text || '';
-      node.hidden = !text;
-    };
-
-    const link = homeSafeLink(promo.cta_link, 'promotions.html');
-
-    fill(part('badge'), promo.badge);
-    part('title').textContent = promo.title;
-    fill(part('description'), promo.description);
-
-    const details = String(promo.details || '').split('\n').map((line) => line.trim()).filter(Boolean);
-    part('details').replaceChildren(...details.map((line) => {
-      const item = document.createElement('li');
-      item.textContent = line;
-      return item;
-    }));
-    part('details').hidden = !details.length;
-
-    const cta = part('cta');
-    cta.href = link;
-    cta.textContent = promo.cta_label || 'Lihat promosi';
-
-    const image = homeImageUrl(promo.image_url);
-    const visual = part('visual');
-    if (image) {
-      part('image').src = image;
-      part('image').alt = `Poster promosi: ${promo.title}`;
-      visual.href = link;
-      visual.hidden = false;
-    }
-
+    const slides = promotions.map((promo, index) => homePromoSlide(template, promo, index, promotions.length));
+    section.querySelector('[data-home-promo-slides]').replaceChildren(...slides);
     section.hidden = false;
 
     if (announce) {
+      const first = promotions[0];
       announce.querySelector('[data-home-promo-announce-text]').textContent =
-        promo.badge ? `${promo.badge} — ${promo.title}` : promo.title;
+        first.badge ? `${first.badge} — ${first.title}` : first.title;
       announce.hidden = false;
     }
+
+    homePromoCarousel(section, slides);
   } catch (error) {
     // Without promotion data the homepage simply has no promo section.
-    console.warn('Could not load the homepage promotion:', error);
+    console.warn('Could not load the homepage promotions:', error);
   }
+}
+
+// Slides stack in one grid cell (no height jump). Rotation pauses while the
+// visitor hovers or focuses the section, when the tab is hidden, after the
+// pause button, and never starts for visitors who prefer reduced motion.
+function homePromoCarousel(section, slides) {
+  const controls = section.querySelector('[data-home-promo-controls]');
+  const dotsBox = section.querySelector('[data-home-promo-dots]');
+  const pauseButton = section.querySelector('[data-home-promo-pause]');
+  let current = 0;
+  let hovered = false;
+  let focused = false;
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const dots = slides.map((slide, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'home-promo-dot';
+    dot.setAttribute('aria-label', `Promosi ${index + 1}`);
+    dot.addEventListener('click', () => show(index));
+    return dot;
+  });
+
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+      slide.inert = !active;
+    });
+    dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+  }
+
+  function renderPause() {
+    pauseButton.textContent = paused ? 'Main' : 'Jeda';
+    pauseButton.setAttribute('aria-pressed', String(paused));
+  }
+
+  show(0);
+  if (slides.length < 2) return;
+
+  dotsBox.replaceChildren(...dots);
+  controls.hidden = false;
+  renderPause();
+
+  pauseButton.addEventListener('click', () => {
+    paused = !paused;
+    renderPause();
+  });
+  section.addEventListener('mouseenter', () => { hovered = true; });
+  section.addEventListener('mouseleave', () => { hovered = false; });
+  section.addEventListener('focusin', () => { focused = true; });
+  section.addEventListener('focusout', (event) => {
+    focused = section.contains(event.relatedTarget);
+  });
+
+  window.setInterval(() => {
+    if (paused || hovered || focused || document.hidden) return;
+    show(current + 1);
+  }, HOME_PROMO_INTERVAL_MS);
 }
 
 // Service categories are database-driven: never hardcode them here.
