@@ -51,6 +51,8 @@ integration. These pages are linked directly from the shared site footer.
   active flag. Every active promotion appears on the homepage slider and on
   `/promotions`, in order number; set Active to No to hide one. The lowest
   order number is shown first and in the homepage announcement bar.
+  Promotions do not expire on their own: when an offer ends, set it to
+  Active = No, or the homepage keeps showing it.
 - Doctors, services and taxonomy, community activities, patient
   feedback, website performance reporting, CSV/Excel export and user
   management with superadmin approval of new accounts.
