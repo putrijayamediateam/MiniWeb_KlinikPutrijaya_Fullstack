@@ -591,6 +591,83 @@
   transform: rotate(-45deg);
 }
 
+/* Promo carousel: slides share one grid cell so the section keeps the
+   height of the tallest slide and nothing below jumps when they change. */
+.home-promo-slides {
+  display: grid;
+}
+
+.home-promo-slide {
+  grid-area: 1 / 1;
+  /* A shorter slide starts at the top instead of floating mid-space. */
+  align-content: flex-start;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.home-promo-slide.is-active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.home-promo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.home-promo-controls[hidden] {
+  display: none;
+}
+
+.home-promo-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.home-promo-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #d9cfd4;
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.home-promo-dot[aria-current="true"] {
+  width: 26px;
+  background: var(--home-ink);
+}
+
+.home-promo-pause {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--home-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.home-promo-dot:focus-visible,
+.home-promo-pause:focus-visible {
+  outline: 2px solid var(--home-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-promo-slide {
+    transition: none;
+  }
+}
+
 /* BRANCHES */
 .home-branches {
   padding: 0 var(--home-gutter) 136px;

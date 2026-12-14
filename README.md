@@ -15,9 +15,10 @@ integration. These pages are linked directly from the shared site footer.
 - Branch pages for Cheras, Sungai Besi and Puchong, plus doctors, services
   (database-driven categories), promotions, community activities, contact and
   feedback.
-- Homepage featured promotion and announcement bar, filled from the first
-  active promotion in admin → Promotions (lowest order number). The old
-  `/promo` campaign page redirects to `/promotions`.
+- Homepage promotion slider: every active promotion in admin → Promotions,
+  in order number, changing every 3 seconds (dots and a pause button; it
+  also pauses on hover or focus). The announcement bar shows the first one.
+  The old `/promo` campaign page redirects to `/promotions`.
 - Appointment requests with a **30-minute time-slot dropdown** that follows each
   branch's hours (Cheras last slot 22:30; Sungai Besi and Puchong 21:30). Booked
   and past slots cannot be chosen, and the server rejects a slot that was just
@@ -47,10 +48,9 @@ integration. These pages are linked directly from the shared site footer.
 - **Promotions:** add or edit a promotion with badge, title, description,
   details (one checklist item per line), poster image, CTA label and link
   (a site path such as `/appointment` or an `https://` link), order number and
-  active flag. The first active promotion by order number is featured on the
-  homepage and tagged "On homepage" in the list; every active promotion
-  appears on `/promotions`. To change the homepage promo, edit that row or
-  give another promotion a lower order number.
+  active flag. Every active promotion appears on the homepage slider and on
+  `/promotions`, in order number; set Active to No to hide one. The lowest
+  order number is shown first and in the homepage announcement bar.
 - Doctors, services and taxonomy, community activities, patient
   feedback, website performance reporting, CSV/Excel export and user
   management with superadmin approval of new accounts.
