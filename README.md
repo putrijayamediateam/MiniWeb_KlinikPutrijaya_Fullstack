@@ -44,7 +44,14 @@ integration. These pages are linked directly from the shared site footer.
   notification even when staff are in another window.
 - **Branch-limited accounts:** a superadmin can restrict an admin or manager to
   chosen branches; the API enforces it for listing, status changes and deletes.
-- Doctors, services and taxonomy, promotions, community activities, patient
+- **Promotions:** add or edit a promotion with badge, title, description,
+  details (one checklist item per line), poster image, CTA label and link
+  (a site path such as `/appointment` or an `https://` link), order number and
+  active flag. The first active promotion by order number is featured on the
+  homepage and tagged "On homepage" in the list; every active promotion
+  appears on `/promotions`. To change the homepage promo, edit that row or
+  give another promotion a lower order number.
+- Doctors, services and taxonomy, community activities, patient
   feedback, website performance reporting, CSV/Excel export and user
   management with superadmin approval of new accounts.
 
@@ -74,7 +81,8 @@ Start with:
 - Backend hosting: Railway, deployed from `main` with `/backend` as the root
   directory
 - Frontend hosting: Cloudflare Pages, deployed from `main`, with a preview URL
-  for every pull request; checked-in Firebase files (`firebase.json`,
+  for every pull request; `frontend/_redirects` holds Cloudflare redirects
+  (`/promo` → `/promotions`); checked-in Firebase files (`firebase.json`,
   `.firebaserc`) are leftovers to reconcile during cleanup
 - Persistent media: Railway volume or `UPLOAD_DIR` in production
 - Email: SMTP/Nodemailer plus Resend-related support
@@ -177,6 +185,8 @@ Automated unit, integration, migration, and browser tests are still roadmap work
 - Public domain: [https://klinikputrijaya.com](https://klinikputrijaya.com)
 - Production API currently referenced by frontend code: `https://backend-production-d730.up.railway.app/api`
 - Health endpoint: `/api/health`
+- `/promo` and `/promo.html` (old campaign page and printed QR codes) redirect
+  to `/promotions` with a 301 from `frontend/_redirects`.
 - Booking slot availability (public, no patient data):
   `/api/bookings/availability?branch_id=<id>&date=YYYY-MM-DD`
 - After a frontend release, staff should hard-refresh (Ctrl+Shift+R) if a page
