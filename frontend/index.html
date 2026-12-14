@@ -33,9 +33,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter+Tight:wght@400;500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/global.css?v=20261117-1">
-  <link rel="stylesheet" href="css/home.css?v=20261117-2">
+  <link rel="stylesheet" href="css/home.css?v=20261214-1">
   <script src="js/main.js?v=20261116-1" defer></script>
-  <script src="js/home.js?v=20261117-1" defer></script>
+  <script src="js/home.js?v=20261214-1" defer></script>
 
   <script type="application/ld+json">
 {
@@ -73,10 +73,11 @@
 </script>
 </head>
 <body data-page="home">
-  <a class="home-announce" href="#packages">
+  <!-- Filled from the first active promotion (admin → Promotions); hidden when there is none. -->
+  <a class="home-announce" href="#packages" data-home-promo-announce hidden>
     <span class="home-announce-dot" aria-hidden="true"></span>
-    Beyond Physical Health — check-ups from RM99, until 31 December 2026
-    <span class="home-announce-link">View packages</span>
+    <span data-home-promo-announce-text></span>
+    <span class="home-announce-link">Lihat promosi</span>
   </a>
 
   <div id="site-header"></div>
@@ -211,41 +212,18 @@
       </div>
     </section>
 
-    <!-- PACKAGES: Beyond Physical Health campaign (ends 31 Dec 2026) -->
-    <section class="home-packages" id="packages" aria-labelledby="homePackagesTitle">
+    <!-- FEATURED PROMOTION: the first active promotion from admin → Promotions -->
+    <section class="home-packages" id="packages" aria-labelledby="homePackagesTitle" data-home-promo hidden>
       <div class="home-wrap home-packages-grid">
-        <a class="home-packages-visual" href="promo.html" aria-label="Open the Beyond Physical Health promotion page">
-          <img src="images/promo/beyond-physical-health-wellness-campaign.webp" loading="lazy" decoding="async" alt="Beyond Physical Health promotion poster: Basic RM99, Silver RM159, Premium RM239">
+        <a class="home-packages-visual" href="promotions.html" data-home-promo-visual hidden>
+          <img src="" loading="lazy" decoding="async" alt="" data-home-promo-image>
         </a>
         <div class="home-packages-body">
-          <p class="home-kicker">Pakej pemeriksaan kesihatan · hingga 31 Disember 2026</p>
-          <h2 id="homePackagesTitle">Beyond Physical Health</h2>
-          <p class="home-packages-lead">Periksa badan dan minda dalam satu lawatan. Setiap pakej termasuk:</p>
-          <ul class="home-checklist">
-            <li>Konsultasi doktor</li>
-            <li>Saringan kesihatan mental DASS-21</li>
-            <li>Imbasan komposisi badan InBody</li>
-            <li>Di ketiga-tiga cawangan</li>
-          </ul>
-          <fieldset class="home-plans">
-            <legend class="visually-hidden">Pilih pakej</legend>
-            <label class="home-plan">
-              <input type="radio" name="homePlan" value="basic">
-              <span class="home-plan-text"><span class="home-plan-name">Basic</span><span class="home-plan-desc">Pemeriksaan fizikal, tekanan darah, BMI, FBC dan gula darah puasa</span></span>
-              <span class="home-plan-price">RM99</span>
-            </label>
-            <label class="home-plan">
-              <input type="radio" name="homePlan" value="silver" checked>
-              <span class="home-plan-text"><span class="home-plan-name">Silver <span class="home-plan-tag">Popular</span></span><span class="home-plan-desc">Basic, serta ujian kolesterol, buah pinggang dan hati</span></span>
-              <span class="home-plan-price">RM159</span>
-            </label>
-            <label class="home-plan">
-              <input type="radio" name="homePlan" value="premium">
-              <span class="home-plan-text"><span class="home-plan-name">Premium</span><span class="home-plan-desc">Pemeriksaan penuh, HbA1c, ujian air kencing dan ECG</span></span>
-              <span class="home-plan-price">RM239</span>
-            </label>
-          </fieldset>
-          <a class="home-btn home-btn-dark home-btn-block" href="promo.html#branches">Tempah pakej ini</a>
+          <p class="home-kicker" data-home-promo-badge hidden></p>
+          <h2 id="homePackagesTitle" data-home-promo-title></h2>
+          <p class="home-packages-lead" data-home-promo-description hidden></p>
+          <ul class="home-checklist" data-home-promo-details hidden></ul>
+          <a class="home-btn home-btn-dark home-btn-block" href="promotions.html" data-home-promo-cta>Lihat promosi</a>
         </div>
       </div>
     </section>

@@ -48,14 +48,16 @@ The frontend is a static multi-page application, not a bundled SPA. Most public 
 The homepage (`frontend/index.html`, `frontend/css/home.css`, `frontend/js/home.js`)
 keeps the shared header and footer from `main.js`. Its service list and hero care
 chips are filled from `/api/service-categories` by `home.js`, never hardcoded. The
-announcement bar and the packages section belong to the Beyond Physical Health
-campaign (until 31 December 2026) and must be updated or removed when it ends.
+announcement bar and the featured promotion section are filled by `home.js` from
+the first active promotion in `/api/promotions` (lowest `sort_order`, then id),
+which staff manage in admin → Promotions; both stay hidden when no promotion is
+active. Details are one line per checklist item; CTA links may be site paths
+(`/appointment`) or `https://` links, anything else falls back to `/promotions`.
 
-The `/promo` campaign landing page (`frontend/promo.html`, `frontend/css/promo.css`,
-`frontend/js/promo.js`, images in `frontend/images/promo/`) is standalone and
-static: it does not load `main.js`, `global.css` or the API, and its package and
-branch data are constants in `promo.js`. Update that file when the campaign or
-branch details change. It is the target of printed QR codes, so keep the URL.
+The old `/promo` Beyond Physical Health campaign page was retired. Printed QR
+codes still point at `/promo`, so `frontend/_redirects` (Cloudflare Pages) sends
+`/promo` and `/promo.html` to `/promotions` with a 301. Keep that file. The
+campaign images in `frontend/images/promo/` are kept for old shared links.
 
 The public KP Content OS surface is intentionally static and secret-free:
 

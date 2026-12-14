@@ -15,7 +15,9 @@ integration. These pages are linked directly from the shared site footer.
 - Branch pages for Cheras, Sungai Besi and Puchong, plus doctors, services
   (database-driven categories), promotions, community activities, contact and
   feedback.
-- Homepage health check-up promotion and the standalone `/promo` campaign page.
+- Homepage featured promotion and announcement bar, filled from the first
+  active promotion in admin → Promotions (lowest order number). The old
+  `/promo` campaign page redirects to `/promotions`.
 - Appointment requests with a **30-minute time-slot dropdown** that follows each
   branch's hours (Cheras last slot 22:30; Sungai Besi and Puchong 21:30). Booked
   and past slots cannot be chosen, and the server rejects a slot that was just

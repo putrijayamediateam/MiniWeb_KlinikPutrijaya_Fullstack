@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects.
+# The Beyond Physical Health campaign page is retired; old links and QR codes
+# land on the promotions page, which staff edit in admin -> Promotions.
+/promo /promotions 301
+/promo.html /promotions 301
