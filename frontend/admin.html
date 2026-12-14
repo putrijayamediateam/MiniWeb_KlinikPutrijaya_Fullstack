@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="./css/admin-branch-access.css?v=20261112-1">
 <link rel="stylesheet" href="./css/admin-booking-alerts.css?v=20261124-1">
 <link rel="stylesheet" href="./css/admin-bookings-inbox.css?v=20261123-1">
-<link rel="stylesheet" href="./css/admin-theme.css?v=20261214-2">
+<link rel="stylesheet" href="./css/admin-theme.css?v=20261214-3">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="admin-page">
@@ -1082,7 +1082,7 @@
           <div>
             <h2>Promotions</h2>
             <p class="panel-subtitle">
-              Every active promotion appears on the homepage slider (changes every 3 seconds) and on the Promotions page, in order number. Set Active to No to hide one.
+              Active promotions appear on the Promotions page. Switch Homepage On to also show one in the homepage slider (changes every 3 seconds), in order number.
             </p>
           </div>
           <button class="btn-primary" id="addPromotionBtn">+ Add promotion</button>
@@ -1100,10 +1100,10 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Order</th><th>Badge</th><th>Title</th><th>Description</th><th>Active</th><th></th></tr>
+              <tr><th>Order</th><th>Badge</th><th>Title</th><th>Description</th><th>Active</th><th>Homepage</th><th></th></tr>
             </thead>
             <tbody id="promotionsTableBody">
-              <tr><td colspan="6" class="loading-row">Loading…</td></tr>
+              <tr><td colspan="7" class="loading-row">Loading…</td></tr>
             </tbody>
           </table>
         </div>
@@ -1501,7 +1501,7 @@
 </div>
 
 <script
-  src="js/api.js?v=20261117-1"
+  src="js/api.js?v=20261214-1"
   defer
 ></script>
 
@@ -1536,7 +1536,7 @@
 ></script>
 
 <script
-  src="admin.js?v=20261214-2"
+  src="admin.js?v=20261214-3"
   defer
 ></script>
 </body>

@@ -48,9 +48,13 @@ The frontend is a static multi-page application, not a bundled SPA. Most public 
 The homepage (`frontend/index.html`, `frontend/css/home.css`, `frontend/js/home.js`)
 keeps the shared header and footer from `main.js`. Its service list and hero care
 chips are filled from `/api/service-categories` by `home.js`, never hardcoded. The
-promotion slider is filled by `home.js` from every active promotion in
-`/api/promotions` (by `sort_order`, then id), which staff manage in admin →
-Promotions. Slides change every 3 seconds; rotation pauses on hover/focus, when
+promotion slider is filled by `home.js` from the active promotions in
+`/api/promotions` (by `sort_order`, then id) whose `show_on_homepage` is 1;
+staff manage both flags in admin → Promotions (`is_active` = on `/promotions`,
+the Homepage switch = also on the homepage, via
+`PATCH /api/promotions/:id/homepage`). `show_on_homepage` comes from
+`database/09_promotion_homepage_flag.sql`; until it runs, the API leaves the
+field out and every active promotion shows on the homepage. Slides change every 3 seconds; rotation pauses on hover/focus, when
 the tab is hidden, with the pause button, and does not start for
 reduced-motion visitors. The announcement bar shows the first promotion. Both
 stay hidden when no promotion is active. Details are one line per checklist item; CTA links may be site paths

@@ -8964,7 +8964,7 @@ async function loadPromotions() {
   tbody.innerHTML = `
     <tr>
       <td
-        colspan="6"
+        colspan="7"
         class="loading-row"
       >
         Loading…
@@ -8984,7 +8984,7 @@ async function loadPromotions() {
       tbody.innerHTML = `
         <tr>
           <td
-            colspan="6"
+            colspan="7"
             class="empty-row"
           >
             ${escapeHtml(
@@ -9059,7 +9059,7 @@ function renderPromotions() {
     tbody.innerHTML = `
       <tr>
         <td
-          colspan="6"
+          colspan="7"
           class="empty-row"
         >
           No promotions found.
@@ -9117,6 +9117,10 @@ function renderPromotions() {
             </td>
 
             <td>
+              ${promotionHomepageSwitch(promotion)}
+            </td>
+
+            <td>
               <button
                 class="btn-small"
                 type="button"
@@ -9137,6 +9141,11 @@ function renderPromotions() {
         `
       )
       .join('');
+
+  // Homepage On/Off switch: only the homepage slider, not Active.
+  tbody.querySelectorAll('[data-toggle-promotion]').forEach((button) => {
+    button.addEventListener('click', () => togglePromotionHomepage(button));
+  });
 
   tbody
     .querySelectorAll(
@@ -9259,6 +9268,68 @@ function renderPromotions() {
       renderPromotions();
     }
   );
+}
+
+// Missing column (migration 09 not run yet) means "on", as on the homepage.
+function isOnHomepage(promotion) {
+  return promotion.show_on_homepage === undefined || Number(promotion.show_on_homepage) === 1;
+}
+
+// The slider only shows active promotions, so the switch needs Active = Yes.
+function promotionHomepageSwitch(promotion) {
+  const active = Number(promotion.is_active) === 1;
+  const on = active && isOnHomepage(promotion);
+
+  return `
+    <button
+      class="promo-toggle"
+      type="button"
+      role="switch"
+      aria-checked="${on ? 'true' : 'false'}"
+      aria-label="Show ${escapeAttribute(promotion.title)} on the homepage"
+      title="${active ? 'Show or hide in the homepage slider' : 'Set Active to Yes first'}"
+      data-toggle-promotion="${promotion.id}"
+      ${active ? '' : 'disabled'}
+    >
+      <span class="promo-toggle-track" aria-hidden="true"></span>
+      <span class="promo-toggle-text">${on ? 'On' : 'Off'}</span>
+    </button>
+  `;
+}
+
+async function togglePromotionHomepage(button) {
+  const promotion = promotionsCache.find(
+    (item) => String(item.id) === String(button.dataset.togglePromotion)
+  );
+  if (!promotion) return;
+
+  const next = !isOnHomepage(promotion);
+  button.disabled = true;
+
+  try {
+    await authedApi.setPromotionHomepage(promotion.id, next);
+
+    promotion.show_on_homepage = next ? 1 : 0;
+    renderPromotions();
+
+    showKpToast({
+      title: next ? 'Shown on homepage' : 'Hidden from homepage',
+      message: next
+        ? `${promotion.title} is now in the homepage slider.`
+        : `${promotion.title} is off the homepage. It stays on the Promotions page while Active.`,
+      duration: 4500,
+    });
+  } catch (error) {
+    button.disabled = false;
+
+    if (!handleAuthError(error)) {
+      showKpToast({
+        title: 'Unable to change homepage setting',
+        message: error.message || 'Please try again.',
+        duration: 7000,
+      });
+    }
+  }
 }
 
 function openPromotionModal(promotion = null) {
