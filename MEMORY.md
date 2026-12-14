@@ -1,6 +1,6 @@
 # Klinik Putrijaya Website — MEMORY.md
 
-_Last updated: 2026-08-13_
+_Last updated: 2026-12-14_
 
 This file is the persistent project memory for the Klinik Putrijaya website.
 
@@ -365,6 +365,96 @@ Avoid unsafe generic capabilities such as:
 - `run_any_sql(query)`
 
 Sensitive write actions should require user confirmation.
+
+## Agreed decisions and working preferences (Nov–Dec 2026)
+
+Decisions the user approved in chat. Treat them as settled: do not redesign
+or re-ask unless the user raises them again.
+
+### Working with the user
+
+- Reply in casual Malay (mixed with English terms is fine); keep it short and
+  plain, no jargon.
+- Every change goes in a pull request from the session branch. Never merge
+  until the user says **"u merge"**. For visual changes, share the Cloudflare
+  preview link first; the user may want to "semak preview dulu".
+- Preview builds use the live Railway backend and live data: warn before
+  anything on a preview creates or changes real records.
+- Production SQL is run by the user, not by the assistant: give numbered
+  steps, a backup statement first (for example
+  `CREATE TABLE <table>_backup_<date> AS SELECT * FROM <table>;`), the change,
+  a verification query and the rollback. The user works on a Mac with the
+  repo clone in `Documents/GitHub`; the Railway CLI is linked to project
+  "Klinik Putrijaya Production", environment `production`, service
+  `mysql-production` (`railway connect mysql-production`, then wait for the
+  `mysql>` prompt before typing SQL).
+- Backend changes must keep working before their migration runs (check for the
+  column/table and fall back), so merge and migration order never breaks the site.
+
+### Public website design
+
+- Premium style ("design G") on every public page: branded maroon/pink
+  duotone photo hero, real logo image (not text) and the real menu (Home,
+  About, Services, Promotions, Community, Contact Us). The homepage panel band
+  keeps its original style: the user explicitly asked not to change it.
+- The Beyond Physical Health campaign is over and its page was removed;
+  `/promo` redirects to `/promotions`.
+
+### Staff portal design ("Style 2")
+
+- Approved from the design canvas: warm off-white canvas, white rounded
+  panels, black pill buttons, Inter Tight headings, section pills in the top
+  bar. Every staff page uses it (login, dashboard tabs, signup,
+  forgot/reset password, verify account, Admin Approvals).
+- Login: two panels, branded duotone clinic photo plus "Welcome back" card.
+- Bookings tab: inbox split view (Pending / Today / All, list + detail) with a
+  small day calendar underneath (branch selector, day navigation).
+- The WhatsApp action is a round green WhatsApp icon, not a text button
+  (staff found the text button confusing).
+- The design canvas mockups live in the user's claude.ai artifacts, not in
+  this repository; ask the user for the link if they are needed.
+
+### Bookings
+
+- 30-minute slots per branch hours (Cheras 08:00–23:00, last slot 22:30;
+  Sungai Besi and Puchong 08:00–22:00, last slot 21:30); one booking per
+  branch/date/slot; cancelled bookings free the slot.
+- New-booking alerts must be hard to miss: marimba chime (the user picked
+  "sound 3"), repeating every 30 s until "OK, seen it", banner on every tab,
+  flashing tab title, desktop pop-up. They only work while a dashboard tab is
+  open; Telegram group alerts are a possible later add-on.
+- Branch-limited staff accounts exist (for example a Cheras-only account);
+  they are only alerted about their branches.
+
+### Patient WhatsApp messages
+
+- Must read like a real staff member typing: casual polite Malay, "Puan" /
+  "Encik" by gender and first name only, the day said as people say it
+  ("hari ni", "esok", "hari Jumaat ni"), no booking reference, no doubled
+  "Klinik Putrijaya".
+- Wording depends on status: pending = ask to confirm, confirmed = reminder,
+  completed = thank you, cancelled = offer a new slot, a past pending or
+  confirmed date = "dah lepas, nak aturkan semula?". The expected texts are
+  pinned in `scripts/check-project.js`; change them there when the wording is
+  changed on purpose.
+- Foreign numbers need "+" or "00"; one typed without them is treated as
+  Malaysian (known limit, accepted).
+
+### Promotions
+
+- Everything is managed in admin → Promotions; no SQL for new promotions.
+- Active = shown on `/promotions`. The separate Homepage On/Off switch = also
+  in the homepage slider (needs Active). The homepage slider changes every
+  3 seconds, in order number. Promotions do not expire on their own.
+
+### Open reminders (as of 2026-12-14)
+
+- After 31 Dec 2026: set "Blood Checkup Promo – RM50" to Active = No.
+- Once the Homepage switch has worked for a few days, drop
+  `promotions_backup_20261214` in production (the user runs it).
+- Each staff PC: turn on "Pop-up alerts" once in the Bookings tab.
+- Possible later: Telegram alerts; ask overseas patients to type "+" in the
+  booking form phone field.
 
 ## Recurring mistakes to avoid
 
